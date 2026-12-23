@@ -56,10 +56,6 @@ function DashboardPage() {
 
   const [uploadProgress, setUploadProgress] = useState(0);
 
-  const [uploadedFileSizes, setUploadedFileSizes] = useState<
-    Record<string, number>
-  >({});
-
   const handleAskQuestion = async () => {
     if (!selectedDocumentId) {
       setQuestionError("Please select a document.");
@@ -158,11 +154,6 @@ function DashboardPage() {
       await uploadDocument(selectedFile, (progress) => {
         setUploadProgress(progress);
       });
-
-      setUploadedFileSizes((previous) => ({
-        ...previous,
-        [selectedFile.name]: selectedFile.size,
-      }));
 
       toast.success("PDF uploaded successfully!");
       setSelectedFile(null);

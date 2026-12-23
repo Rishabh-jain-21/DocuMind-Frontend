@@ -1,5 +1,4 @@
 import api from "./api";
-import { setAccessToken } from "../services/tokenService";
 
 export interface AuthRequest {
   email: string;
